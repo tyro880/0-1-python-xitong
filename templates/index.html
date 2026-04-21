@@ -677,7 +677,6 @@
         
         updateFilterButtons();
         updateFilteredCards();
-        updateURL();
     }
     
     function updateFilterButtons() {
@@ -691,37 +690,11 @@
         });
     }
     
-    function updateURL() {
-        const params = new URLSearchParams();
-        selectedTags.forEach(tagId => {
-            params.append('tags', tagId);
-        });
-        
-        const url = params.toString() 
-            ? `${window.location.pathname}?${params.toString()}`
-            : window.location.pathname;
-        
-        if (window.history.pushState) {
-            window.history.pushState({ tags: Array.from(selectedTags) }, '', url);
-        }
-    }
-    
     function clearFilters() {
         selectedTags.clear();
         updateFilterButtons();
         updateFilteredCards();
-        updateURL();
     }
-    
-    window.addEventListener('popstate', function(e) {
-        if (e.state && e.state.tags) {
-            selectedTags = new Set(e.state.tags);
-        } else {
-            selectedTags = new Set();
-        }
-        updateFilterButtons();
-        updateFilteredCards();
-    });
     
     async function toggleCheckin(habitId, dateStr, element) {
         if (element.classList.contains('future')) {
@@ -759,14 +732,6 @@
     }
     
     document.addEventListener('DOMContentLoaded', function() {
-        const urlParams = new URLSearchParams(window.location.search);
-        const tagIdsFromUrl = urlParams.getAll('tags').map(t => parseInt(t)).filter(t => !isNaN(t));
-        
-        if (tagIdsFromUrl.length > 0) {
-            selectedTags = new Set(tagIdsFromUrl);
-            updateFilterButtons();
-        }
-        
         updateFilteredCards();
     });
 </script>
