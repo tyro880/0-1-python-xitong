@@ -9,12 +9,15 @@
         justify-content: space-between;
         align-items: center;
         margin-bottom: 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
     }
     
     .habit-title-section {
         display: flex;
         align-items: center;
         gap: 1rem;
+        flex-wrap: wrap;
     }
     
     .habit-color-large {
@@ -27,6 +30,38 @@
         font-size: 1.75rem;
         font-weight: 700;
         color: #24292e;
+    }
+    
+    .habit-tags {
+        display: flex;
+        gap: 0.375rem;
+        flex-wrap: wrap;
+    }
+    
+    .habit-tag {
+        display: inline-block;
+        padding: 0.25rem 0.625rem;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: white;
+    }
+    
+    .edit-btn {
+        padding: 0.5rem 1rem;
+        background-color: #f6f8fa;
+        color: #24292e;
+        border: 1px solid #e1e4e8;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    
+    .edit-btn:hover {
+        background-color: #f3f4f6;
+        border-color: #d1d5da;
     }
     
     .detail-content {
@@ -75,6 +110,52 @@
     .small-calendar .calendar-day {
         width: 14px;
         height: 14px;
+    }
+    
+    .trend-section {
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid #e1e4e8;
+    }
+    
+    .trend-title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #24292e;
+        margin-bottom: 1rem;
+    }
+    
+    .trend-chart-container {
+        position: relative;
+        height: 300px;
+        width: 100%;
+    }
+    
+    .trend-legend {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 1rem;
+        font-size: 0.875rem;
+        color: #586069;
+    }
+    
+    .trend-legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .trend-legend-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+    }
+    
+    .trend-legend-line {
+        width: 20px;
+        height: 2px;
+        border-top: 2px dashed;
     }
     
     .stats-section {
@@ -143,6 +224,19 @@
         color: #856404;
     }
     
+    .stat-card.primary {
+        background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        border: 1px solid #93c5fd;
+    }
+    
+    .stat-card.primary .stat-card-header {
+        color: #1e40af;
+    }
+    
+    .stat-card.primary .stat-card-value {
+        color: #1d4ed8;
+    }
+    
     .completion-bar {
         margin-top: 1rem;
     }
@@ -175,6 +269,16 @@
         background: var(--habit-color, #2ecc71);
         border-radius: 4px;
         transition: width 0.3s ease;
+    }
+    
+    .weekly-progress-detail {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid #e1e4e8;
+    }
+    
+    .weekly-progress-detail .completion-bar-fill {
+        background-color: var(--habit-color, #2ecc71);
     }
     
     .today-status {
@@ -283,6 +387,177 @@
         border-color: #d1d5da;
     }
     
+    .edit-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+    }
+    
+    .edit-modal.show {
+        display: flex;
+    }
+    
+    .edit-modal-content {
+        background: white;
+        border-radius: 8px;
+        padding: 2rem;
+        width: 90%;
+        max-width: 500px;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+    
+    .edit-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+    }
+    
+    .edit-modal-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #24292e;
+    }
+    
+    .edit-modal-close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #6a737d;
+        line-height: 1;
+    }
+    
+    .edit-form-group {
+        margin-bottom: 1rem;
+    }
+    
+    .edit-form-label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #24292e;
+        margin-bottom: 0.5rem;
+    }
+    
+    .edit-form-input {
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #e1e4e8;
+        border-radius: 6px;
+        font-size: 0.875rem;
+    }
+    
+    .edit-form-input:focus {
+        outline: none;
+        border-color: #0366d6;
+        box-shadow: 0 0 0 3px rgba(3, 102, 214, 0.2);
+    }
+    
+    .edit-form-inline {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    
+    .edit-form-color {
+        width: 50px;
+        height: 38px;
+        border: 1px solid #e1e4e8;
+        border-radius: 6px;
+        cursor: pointer;
+        padding: 2px;
+    }
+    
+    .edit-form-number {
+        width: 80px;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #e1e4e8;
+        border-radius: 6px;
+        font-size: 0.875rem;
+    }
+    
+    .edit-form-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    
+    .edit-form-tag-option {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.375rem 0.75rem;
+        border: 1px solid #e1e4e8;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 0.875rem;
+    }
+    
+    .edit-form-tag-option:hover {
+        border-color: #0366d6;
+    }
+    
+    .edit-form-tag-option.selected {
+        background-color: #0366d6;
+        border-color: #0366d6;
+        color: white;
+    }
+    
+    .edit-form-tag-color {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+    }
+    
+    .edit-modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid #e1e4e8;
+    }
+    
+    .edit-modal-btn {
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    
+    .edit-modal-btn.cancel {
+        background: #f6f8fa;
+        border: 1px solid #e1e4e8;
+        color: #24292e;
+    }
+    
+    .edit-modal-btn.cancel:hover {
+        background: #f3f4f6;
+        border-color: #d1d5da;
+    }
+    
+    .edit-modal-btn.save {
+        background: #2ea44f;
+        border: 1px solid #2ea44f;
+        color: white;
+    }
+    
+    .edit-modal-btn.save:hover {
+        background: #2c974b;
+    }
+    
     @media (max-width: 900px) {
         .detail-content {
             grid-template-columns: 1fr;
@@ -295,6 +570,10 @@
         .year-calendar {
             justify-content: center;
         }
+        
+        .trend-chart-container {
+            height: 250px;
+        }
     }
 </style>
 {% endblock %}
@@ -306,7 +585,15 @@
     <div class="habit-title-section">
         <div class="habit-color-large" style="background-color: {{ habit.color }}"></div>
         <h2 class="habit-title">{{ habit.name }}</h2>
+        {% if tags %}
+        <div class="habit-tags">
+            {% for tag in tags %}
+            <span class="habit-tag" style="background-color: {{ tag.color }}">{{ tag.name }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
     </div>
+    <button class="edit-btn" onclick="openEditModal()">编辑习惯</button>
 </div>
 
 <div class="detail-content">
@@ -331,6 +618,25 @@
             </div>
             {% endfor %}
         </div>
+        
+        {% if weeks_data %}
+        <div class="trend-section">
+            <h3 class="trend-title">趋势分析（近8周）</h3>
+            <div class="trend-chart-container">
+                <canvas id="trendChart"></canvas>
+            </div>
+            <div class="trend-legend">
+                <div class="trend-legend-item">
+                    <span class="trend-legend-dot" style="background-color: {{ habit.color }}"></span>
+                    <span>实际打卡天数</span>
+                </div>
+                <div class="trend-legend-item">
+                    <span class="trend-legend-line" style="border-color: #dc3545;"></span>
+                    <span>周目标 ({{ habit.weekly_goal }}天)</span>
+                </div>
+            </div>
+        </div>
+        {% endif %}
     </div>
     
     <div class="stats-section" style="--habit-color: {{ habit.color }}">
@@ -357,6 +663,31 @@
             <div class="stat-card-value">
                 {{ stats.longest_streak }}
                 <span class="stat-card-unit">天</span>
+            </div>
+        </div>
+        
+        <div class="stat-card primary">
+            <div class="stat-card-header">本周达成率</div>
+            <div class="stat-card-value">
+                {{ achievement_rates.current_week_rate }}
+                <span class="stat-card-unit">%</span>
+            </div>
+            <div class="weekly-progress-detail">
+                <div class="completion-header">
+                    <span class="completion-label">本周进度</span>
+                    <span class="completion-percent">{{ achievement_rates.current_completed }} / {{ achievement_rates.weekly_goal }} 天</span>
+                </div>
+                <div class="completion-bar-bg">
+                    <div class="completion-bar-fill" style="width: {{ achievement_rates.current_week_rate }}%; background-color: {{ habit.color }};"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-card-header">近4周平均达成率</div>
+            <div class="stat-card-value">
+                {{ achievement_rates.four_week_average }}
+                <span class="stat-card-unit">%</span>
             </div>
         </div>
         
@@ -398,27 +729,237 @@
                 </span>
             </div>
         </div>
+        
+        <div class="quick-actions">
+            <div class="quick-actions-title">快速操作</div>
+            <button class="quick-action-btn" onclick="openEditModal()">编辑习惯设置</button>
+        </div>
+    </div>
+</div>
+
+<div class="edit-modal" id="editModal">
+    <div class="edit-modal-content">
+        <div class="edit-modal-header">
+            <h3 class="edit-modal-title">编辑习惯</h3>
+            <button class="edit-modal-close" onclick="closeEditModal()">&times;</button>
+        </div>
+        
+        <form id="editForm" action="{{ url_for('main.update', habit_id=habit.id) }}" method="POST">
+            <div class="edit-form-group">
+                <label class="edit-form-label">习惯名称</label>
+                <input type="text" name="name" class="edit-form-input" value="{{ habit.name }}" required>
+            </div>
+            
+            <div class="edit-form-group">
+                <label class="edit-form-label">主题颜色</label>
+                <div class="edit-form-inline">
+                    <input type="color" name="color" class="edit-form-color" value="{{ habit.color }}">
+                    <span>{{ habit.color }}</span>
+                </div>
+            </div>
+            
+            <div class="edit-form-group">
+                <label class="edit-form-label">每周目标天数 (1-7)</label>
+                <div class="edit-form-inline">
+                    <input type="number" name="weekly_goal" class="edit-form-number" min="1" max="7" value="{{ habit.weekly_goal }}">
+                    <span class="edit-form-label">天/周</span>
+                </div>
+            </div>
+            
+            <div class="edit-form-group">
+                <label class="edit-form-label">标签</label>
+                <div class="edit-form-tags" id="tagSelector">
+                    {% for tag in all_tags %}
+                    <div class="edit-form-tag-option {% if tag.id in habit_tag_ids %}selected{% endif %}" 
+                         onclick="toggleTagSelection(this, {{ tag.id }})"
+                         data-tag-id="{{ tag.id }}">
+                        <span class="edit-form-tag-color" style="background-color: {{ tag.color }}"></span>
+                        <span>{{ tag.name }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                <input type="hidden" name="tags" id="selectedTagsInput" value="{{ tags | map(attribute='id') | join(',') }}">
+            </div>
+            
+            <div class="edit-modal-actions">
+                <button type="button" class="edit-modal-btn cancel" onclick="closeEditModal()">取消</button>
+                <button type="submit" class="edit-modal-btn save">保存</button>
+            </div>
+        </form>
     </div>
 </div>
 {% endblock %}
 
 {% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-    function toggleCheckin(habitId, dateStr, element) {
+    let trendChart = null;
+    
+    function toggleTagSelection(element, tagId) {
+        element.classList.toggle('selected');
+        updateSelectedTagsInput();
+    }
+    
+    function updateSelectedTagsInput() {
+        const selectedTags = [];
+        document.querySelectorAll('.edit-form-tag-option.selected').forEach(option => {
+            selectedTags.push(option.dataset.tagId);
+        });
+        document.getElementById('selectedTagsInput').value = selectedTags.join(',');
+    }
+    
+    function openEditModal() {
+        document.getElementById('editModal').classList.add('show');
+    }
+    
+    function closeEditModal() {
+        document.getElementById('editModal').classList.remove('show');
+    }
+    
+    document.getElementById('editModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeEditModal();
+        }
+    });
+    
+    function initTrendChart() {
+        const weeksData = {{ weeks_data | tojson }};
+        const habitColor = '{{ habit.color }}';
+        const weeklyGoal = {{ habit.weekly_goal }};
+        
+        if (!weeksData || weeksData.length === 0) {
+            return;
+        }
+        
+        const ctx = document.getElementById('trendChart').getContext('2d');
+        
+        const labels = weeksData.map(w => '第' + w.week_num + '周');
+        const actualData = weeksData.map(w => w.checkins_count);
+        const goalData = weeksData.map(() => weeklyGoal);
+        
+        if (trendChart) {
+            trendChart.destroy();
+        }
+        
+        trendChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: '实际打卡天数',
+                        data: actualData,
+                        backgroundColor: habitColor + '33',
+                        borderColor: habitColor,
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.3,
+                        pointBackgroundColor: habitColor,
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        pointHoverRadius: 7
+                    },
+                    {
+                        label: '周目标',
+                        data: goalData,
+                        borderColor: '#dc3545',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        fill: false,
+                        pointRadius: 0,
+                        tension: 0
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        titleFont: {
+                            size: 14,
+                            weight: 'bold'
+                        },
+                        bodyFont: {
+                            size: 13
+                        },
+                        padding: 12,
+                        callbacks: {
+                            label: function(context) {
+                                if (context.datasetIndex === 0) {
+                                    return '实际打卡: ' + context.raw + ' 天';
+                                } else {
+                                    return '周目标: ' + context.raw + ' 天';
+                                }
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            font: {
+                                size: 12
+                            },
+                            color: '#586069'
+                        }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        min: 0,
+                        max: Math.max(7, weeklyGoal + 1),
+                        ticks: {
+                            stepSize: 1,
+                            font: {
+                                size: 12
+                            },
+                            color: '#586069',
+                            callback: function(value) {
+                                return value + ' 天';
+                            }
+                        },
+                        grid: {
+                            color: '#e1e4e8'
+                        }
+                    }
+                },
+                interaction: {
+                    intersect: false,
+                    mode: 'index'
+                }
+            }
+        });
+    }
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        initTrendChart();
+    });
+    
+    async function toggleCheckin(habitId, dateStr, element) {
         if (element.classList.contains('future')) {
             return;
         }
         
         element.classList.add('loading');
         
-        fetch(`/toggle/${habitId}/${dateStr}`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            }
-        })
-        .then(response => response.json())
-        .then(data => {
+        try {
+            const response = await fetch(`/toggle/${habitId}/${dateStr}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            });
+            
+            const data = await response.json();
+            
             if (data.success) {
                 if (data.checked) {
                     element.classList.remove('unchecked');
@@ -430,13 +971,11 @@
                     element.style.removeProperty('--habit-color');
                 }
             }
-        })
-        .catch(error => {
+        } catch (error) {
             console.error('Error toggling checkin:', error);
-        })
-        .finally(() => {
+        } finally {
             element.classList.remove('loading');
-        });
+        }
     }
 </script>
 {% endblock %}
