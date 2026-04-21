@@ -1,0 +1,354 @@
+{% extends "base.html" %}
+
+{% block title %}习惯打卡 - 首页{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+    
+    .page-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #24292e;
+    }
+    
+    .create-form {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+    }
+    
+    .create-form input[type="text"] {
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #e1e4e8;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        width: 150px;
+    }
+    
+    .create-form input[type="text"]:focus {
+        outline: none;
+        border-color: #0366d6;
+        box-shadow: 0 0 0 3px rgba(3, 102, 214, 0.2);
+    }
+    
+    .create-form input[type="color"] {
+        width: 40px;
+        height: 36px;
+        border: 1px solid #e1e4e8;
+        border-radius: 6px;
+        cursor: pointer;
+        padding: 2px;
+    }
+    
+    .create-form button {
+        padding: 0.5rem 1rem;
+        background-color: #2ea44f;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+    
+    .create-form button:hover {
+        background-color: #2c974b;
+    }
+    
+    .habits-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .habit-card {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    
+    .habit-card:hover {
+        box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+    }
+    
+    .habit-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid #e1e4e8;
+    }
+    
+    .habit-name-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+    
+    .habit-color {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        flex-shrink: 0;
+    }
+    
+    .habit-name {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #24292e;
+    }
+    
+    .habit-streak {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+        color: #586069;
+    }
+    
+    .streak-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 8px;
+        background-color: #fff3cd;
+        color: #856404;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.75rem;
+    }
+    
+    .habit-body {
+        padding: 1rem 1.25rem;
+    }
+    
+    .calendar-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .month-header {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #586069;
+        margin-bottom: 0.75rem;
+    }
+    
+    .calendar-wrapper {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .month-labels-vertical {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding-top: 22px;
+    }
+    
+    .month-label-vertical {
+        height: 12px;
+        line-height: 12px;
+        font-size: 8px;
+        color: #6a737d;
+        text-align: right;
+        width: 20px;
+    }
+    
+    .calendar-and-legend {
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+    }
+    
+    .legend {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 9px;
+        color: #6a737d;
+    }
+    
+    .legend-sample {
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+    }
+    
+    .legend-sample.checked {
+        background-color: var(--habit-color, #2ecc71);
+    }
+    
+    .legend-sample.unchecked {
+        background-color: #ebedf0;
+    }
+    
+    .habit-footer {
+        padding: 0.75rem 1.25rem 1rem;
+        border-top: 1px solid #e1e4e8;
+        background-color: #fafbfc;
+    }
+    
+    .habit-link {
+        color: #0366d6;
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+    
+    .habit-link:hover {
+        text-decoration: underline;
+    }
+    
+    .stats-row {
+        display: flex;
+        gap: 1.5rem;
+        margin-top: 0.75rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid #f1f3f4;
+    }
+    
+    .stat-item {
+        text-align: center;
+    }
+    
+    .stat-value {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #24292e;
+    }
+    
+    .stat-label {
+        font-size: 0.75rem;
+        color: #6a737d;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 3rem;
+        color: #6a737d;
+    }
+    
+    .empty-state h3 {
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+        color: #586069;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2 class="page-title">我的习惯</h2>
+    <form class="create-form" action="{{ url_for('main.create') }}" method="POST">
+        <input type="text" name="name" placeholder="新习惯名称" required>
+        <input type="color" name="color" value="#2ecc71">
+        <button type="submit">添加习惯</button>
+    </form>
+</div>
+
+{% if habits_data %}
+<div class="habits-grid">
+    {% for item in habits_data %}
+    <div class="habit-card">
+        <div class="habit-header">
+            <div class="habit-name-wrapper">
+                <div class="habit-color" style="background-color: {{ item.habit.color }}"></div>
+                <h3 class="habit-name">{{ item.habit.name }}</h3>
+            </div>
+            <div class="habit-streak">
+                {% if item.stats.current_streak > 0 %}
+                <span class="streak-badge">🔥 {{ item.stats.current_streak }} 天连续</span>
+                {% endif %}
+                {% if item.stats.is_checked_today %}
+                <span style="color: #28a745; font-weight: 600;">✓ 今日已打卡</span>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="habit-body">
+            <div class="calendar-container">
+                <div class="month-header">{{ item.month }}月 · {{ item.year }}年</div>
+                <div class="calendar-wrapper">
+                    <div class="month-labels-vertical">
+                        {% set weekdays = ['一', '三', '五'] %}
+                        {% for day in weekdays %}
+                        <div class="month-label-vertical">{{ day }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="calendar-and-legend">
+                        <div style="--habit-color: {{ item.habit.color }}">
+                            <div class="weekday-labels">
+                                {% for day in ['一', '二', '三', '四', '五', '六', '日'] %}
+                                <div class="weekday-label">{{ day }}</div>
+                                {% endfor %}
+                            </div>
+                            <div class="calendar-grid">
+                                {% for day in item.days %}
+                                <div class="calendar-day 
+                                    {% if day.checked %}checked{% else %}unchecked{% endif %}
+                                    {% if not day.is_current_month %}other-month{% endif %}
+                                    {% if day.is_future %}future{% endif %}"
+                                    onclick="toggleCheckin({{ item.habit.id }}, '{{ day.date_str }}', this)"
+                                    style="--habit-color: {{ item.habit.color }}"
+                                    title="{{ day.date_str }}">
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="legend">
+                            <span>少</span>
+                            <div class="legend-sample unchecked"></div>
+                            <div class="legend-sample checked" style="--habit-color: {{ item.habit.color }}; background-color: {{ item.habit.color }};"></div>
+                            <span>多</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-value">{{ item.stats.current_streak }}</div>
+                    <div class="stat-label">当前连续</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">{{ item.stats.longest_streak }}</div>
+                    <div class="stat-label">最长连续</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">{{ item.stats.month_completion }}%</div>
+                    <div class="stat-label">本月完成</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">{{ item.stats.total_checkins }}</div>
+                    <div class="stat-label">总打卡数</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="habit-footer">
+            <a href="{{ url_for('main.habit_detail', habit_id=item.habit.id) }}" class="habit-link">
+                查看年度详情 →
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <h3>还没有习惯</h3>
+    <p>在上方添加你的第一个习惯，开始追踪吧！</p>
+</div>
+{% endif %}
+{% endblock %}
