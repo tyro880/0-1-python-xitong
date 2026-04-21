@@ -156,6 +156,16 @@
         background-color: #0366d6;
         border-color: #0366d6;
         color: white;
+        box-shadow: 0 2px 8px rgba(3, 102, 214, 0.4);
+        transform: translateY(-1px);
+    }
+    
+    .tag-filter-btn.selected .tag-color-dot {
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+    }
+    
+    .habits-container-wrapper {
+        min-height: 100px;
     }
     
     .tag-color-dot {
@@ -461,9 +471,9 @@
 <div class="tag-filter-section">
     <div class="tag-filter-header">
         <span class="tag-filter-title">按标签筛选</span>
-        {% if selected_tags %}
-        <button class="clear-filters-btn" onclick="clearFilters()">清空筛选</button>
-        {% endif %}
+        <button class="clear-filters-btn" id="clear-filters-btn" onclick="clearFilters()" style="display: {% if selected_tags %}inline-block{% else %}none{% endif %};">
+            清空筛选
+        </button>
     </div>
     <div class="tag-filters">
         {% for tag in all_tags %}
@@ -479,7 +489,8 @@
 {% endif %}
 
 {% if habits_data %}
-<div class="habits-grid" id="habits-container">
+<div class="habits-container-wrapper">
+    <div class="habits-grid" id="habits-container">
     {% for item in habits_data %}
     <div class="habit-card" data-habit-id="{{ item.habit.id }}" data-tags="{{ item.tags | map(attribute='id') | join(',') }}">
         <div class="habit-header">
@@ -582,19 +593,19 @@
     </div>
     {% endfor %}
 </div>
+    <div class="no-results" id="no-results-container" style="display: none;">
+        <p>没有找到匹配标签筛选条件的习惯。</p>
+        <button class="clear-filters-btn" onclick="clearFilters()" style="font-size: 0.875rem; padding: 0.5rem 1rem;">
+            清空筛选条件
+        </button>
+    </div>
+</div>
 {% else %}
 <div class="no-results">
-    {% if selected_tags %}
-    <p>没有找到匹配标签筛选条件的习惯。</p>
-    <button class="clear-filters-btn" onclick="clearFilters()" style="font-size: 0.875rem; padding: 0.5rem 1rem;">
-        清空筛选条件
-    </button>
-    {% else %}
     <div class="empty-state">
         <h3>还没有习惯</h3>
         <p>在上方添加你的第一个习惯，开始追踪吧！</p>
     </div>
-    {% endif %}
 </div>
 {% endif %}
 {% endblock %}
@@ -602,6 +613,60 @@
 {% block extra_js %}
 <script>
     let selectedTags = new Set({{ selected_tags | tojson }});
+    
+    function getHabitCardTags(card) {
+        const tagsAttr = card.dataset.tags;
+        if (!tagsAttr) return [];
+        return tagsAttr.split(',').map(t => parseInt(t.trim())).filter(t => !isNaN(t));
+    }
+    
+    function cardMatchesFilter(card) {
+        if (selectedTags.size === 0) return true;
+        
+        const cardTags = getHabitCardTags(card);
+        for (const tagId of selectedTags) {
+            if (cardTags.includes(tagId)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    
+    function updateFilteredCards() {
+        const container = document.getElementById('habits-container');
+        const noResults = document.getElementById('no-results-container');
+        
+        if (!container) return;
+        
+        const cards = container.querySelectorAll('.habit-card');
+        let visibleCount = 0;
+        
+        cards.forEach(card => {
+            if (cardMatchesFilter(card)) {
+                card.style.display = '';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+        
+        updateClearButtonVisibility();
+        
+        if (noResults) {
+            if (selectedTags.size > 0 && visibleCount === 0) {
+                noResults.style.display = '';
+            } else {
+                noResults.style.display = 'none';
+            }
+        }
+    }
+    
+    function updateClearButtonVisibility() {
+        const clearBtn = document.getElementById('clear-filters-btn');
+        if (clearBtn) {
+            clearBtn.style.display = selectedTags.size > 0 ? '' : 'none';
+        }
+    }
     
     function toggleTagFilter(tagId) {
         if (selectedTags.has(tagId)) {
@@ -611,6 +676,7 @@
         }
         
         updateFilterButtons();
+        updateFilteredCards();
         updateURL();
     }
     
@@ -635,13 +701,27 @@
             ? `${window.location.pathname}?${params.toString()}`
             : window.location.pathname;
         
-        window.location.href = url;
+        if (window.history.pushState) {
+            window.history.pushState({ tags: Array.from(selectedTags) }, '', url);
+        }
     }
     
     function clearFilters() {
         selectedTags.clear();
-        window.location.href = window.location.pathname;
+        updateFilterButtons();
+        updateFilteredCards();
+        updateURL();
     }
+    
+    window.addEventListener('popstate', function(e) {
+        if (e.state && e.state.tags) {
+            selectedTags = new Set(e.state.tags);
+        } else {
+            selectedTags = new Set();
+        }
+        updateFilterButtons();
+        updateFilteredCards();
+    });
     
     async function toggleCheckin(habitId, dateStr, element) {
         if (element.classList.contains('future')) {
@@ -677,5 +757,17 @@
             element.classList.remove('loading');
         }
     }
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const tagIdsFromUrl = urlParams.getAll('tags').map(t => parseInt(t)).filter(t => !isNaN(t));
+        
+        if (tagIdsFromUrl.length > 0) {
+            selectedTags = new Set(tagIdsFromUrl);
+            updateFilterButtons();
+        }
+        
+        updateFilteredCards();
+    });
 </script>
 {% endblock %}

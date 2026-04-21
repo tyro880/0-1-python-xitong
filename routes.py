@@ -95,13 +95,7 @@ def index():
     year = today.year
     month = today.month
     
-    tag_ids = request.args.getlist('tags', type=int)
-    
-    if tag_ids:
-        habits = get_habits_by_tags(tag_ids)
-    else:
-        habits = get_all_habits()
-    
+    habits = get_all_habits()
     all_tags = get_all_tags()
     
     habits_data = []
@@ -152,7 +146,7 @@ def index():
         habits_data=habits_data, 
         today=today,
         all_tags=all_tags,
-        selected_tags=tag_ids
+        selected_tags=[]
     )
 
 @main.route('/habit/<int:habit_id>')
