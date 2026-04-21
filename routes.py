@@ -88,7 +88,8 @@ def habit_detail(habit_id):
                          habit=habit, 
                          year_data=year_data, 
                          stats=stats,
-                         year=year)
+                         year=year,
+                         today=today)
 
 @main.route('/toggle/<int:habit_id>/<date_str>', methods=['POST'])
 def toggle(habit_id, date_str):
