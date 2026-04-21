@@ -1,0 +1,738 @@
+{% extends "base.html" %}
+
+{% block title %}习惯打卡 - 首页{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    
+    .page-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #24292e;
+    }
+    
+    .create-form {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    
+    .create-form input[type="text"] {
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #e1e4e8;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        width: 150px;
+    }
+    
+    .create-form input[type="text"]:focus {
+        outline: none;
+        border-color: #0366d6;
+        box-shadow: 0 0 0 3px rgba(3, 102, 214, 0.2);
+    }
+    
+    .create-form input[type="color"] {
+        width: 40px;
+        height: 36px;
+        border: 1px solid #e1e4e8;
+        border-radius: 6px;
+        cursor: pointer;
+        padding: 2px;
+    }
+    
+    .create-form input[type="number"] {
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #e1e4e8;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        width: 70px;
+    }
+    
+    .create-form select {
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #e1e4e8;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        background: white;
+        cursor: pointer;
+    }
+    
+    .create-form button {
+        padding: 0.5rem 1rem;
+        background-color: #2ea44f;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s;
+    }
+    
+    .create-form button:hover {
+        background-color: #2c974b;
+    }
+    
+    .form-group {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .form-label {
+        font-size: 0.875rem;
+        color: #586069;
+    }
+    
+    .tag-filter-section {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+        padding: 1rem 1.25rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .tag-filter-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.75rem;
+    }
+    
+    .tag-filter-title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #586069;
+    }
+    
+    .clear-filters-btn {
+        font-size: 0.75rem;
+        color: #0366d6;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        transition: background-color 0.2s;
+    }
+    
+    .clear-filters-btn:hover {
+        background-color: #f6f8fa;
+    }
+    
+    .tag-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    
+    .tag-filter-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.375rem 0.75rem;
+        border: 1px solid #e1e4e8;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        background: white;
+    }
+    
+    .tag-filter-btn:hover {
+        border-color: #0366d6;
+    }
+    
+    .tag-filter-btn.selected {
+        background-color: #0366d6;
+        border-color: #0366d6;
+        color: white;
+        box-shadow: 0 2px 8px rgba(3, 102, 214, 0.4);
+        transform: translateY(-1px);
+    }
+    
+    .tag-filter-btn.selected .tag-color-dot {
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+    }
+    
+    .habits-container-wrapper {
+        min-height: 100px;
+    }
+    
+    .tag-color-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+    }
+    
+    .habits-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .habit-card {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    
+    .habit-card:hover {
+        box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+    }
+    
+    .habit-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid #e1e4e8;
+    }
+    
+    .habit-name-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+    }
+    
+    .habit-color {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        flex-shrink: 0;
+    }
+    
+    .habit-name {
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: #24292e;
+    }
+    
+    .habit-tags {
+        display: flex;
+        gap: 0.25rem;
+        flex-wrap: wrap;
+    }
+    
+    .habit-tag {
+        display: inline-block;
+        padding: 0.125rem 0.5rem;
+        border-radius: 4px;
+        font-size: 0.7rem;
+        font-weight: 500;
+        color: white;
+    }
+    
+    .habit-streak {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+        color: #586069;
+    }
+    
+    .streak-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 8px;
+        background-color: #fff3cd;
+        color: #856404;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.75rem;
+    }
+    
+    .habit-body {
+        padding: 1rem 1.25rem;
+    }
+    
+    .calendar-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .month-header {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #586069;
+        margin-bottom: 0.75rem;
+    }
+    
+    .calendar-wrapper {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .month-labels-vertical {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        padding-top: 22px;
+    }
+    
+    .month-label-vertical {
+        height: 12px;
+        line-height: 12px;
+        font-size: 8px;
+        color: #6a737d;
+        text-align: right;
+        width: 20px;
+    }
+    
+    .calendar-and-legend {
+        display: flex;
+        align-items: flex-end;
+        gap: 8px;
+    }
+    
+    .legend {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 9px;
+        color: #6a737d;
+    }
+    
+    .legend-sample {
+        width: 10px;
+        height: 10px;
+        border-radius: 2px;
+    }
+    
+    .legend-sample.checked {
+        background-color: var(--habit-color, #2ecc71);
+    }
+    
+    .legend-sample.unchecked {
+        background-color: #ebedf0;
+    }
+    
+    .weekly-progress {
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid #f1f3f4;
+    }
+    
+    .progress-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+    }
+    
+    .progress-title {
+        font-size: 0.75rem;
+        color: #6a737d;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+    
+    .progress-text {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #24292e;
+    }
+    
+    .progress-bar-bg {
+        height: 10px;
+        background: #e1e4e8;
+        border-radius: 5px;
+        overflow: hidden;
+    }
+    
+    .progress-bar-fill {
+        height: 100%;
+        background: var(--habit-color, #2ecc71);
+        border-radius: 5px;
+        transition: width 0.3s ease;
+        min-width: 0;
+    }
+    
+    .habit-footer {
+        padding: 0.75rem 1.25rem 1rem;
+        border-top: 1px solid #e1e4e8;
+        background-color: #fafbfc;
+    }
+    
+    .habit-link {
+        color: #0366d6;
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+    
+    .habit-link:hover {
+        text-decoration: underline;
+    }
+    
+    .stats-row {
+        display: flex;
+        gap: 1.5rem;
+        margin-top: 0.75rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid #f1f3f4;
+    }
+    
+    .stat-item {
+        text-align: center;
+    }
+    
+    .stat-value {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: #24292e;
+    }
+    
+    .stat-label {
+        font-size: 0.75rem;
+        color: #6a737d;
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 3rem;
+        color: #6a737d;
+    }
+    
+    .empty-state h3 {
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+        color: #586069;
+    }
+    
+    .no-results {
+        text-align: center;
+        padding: 2rem;
+        color: #6a737d;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    }
+    
+    @media (max-width: 768px) {
+        .page-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .create-form {
+            width: 100%;
+        }
+        
+        .habits-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .habit-name-wrapper {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.25rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2 class="page-title">我的习惯</h2>
+    <form class="create-form" action="{{ url_for('main.create') }}" method="POST">
+        <input type="text" name="name" placeholder="新习惯名称" required>
+        <input type="color" name="color" value="#2ecc71" title="选择颜色">
+        <div class="form-group">
+            <label class="form-label">周目标:</label>
+            <input type="number" name="weekly_goal" min="1" max="7" value="5">
+            <span class="form-label">天</span>
+        </div>
+        <select name="tags" multiple title="选择标签">
+            {% for tag in all_tags %}
+            <option value="{{ tag.id }}">{{ tag.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">添加习惯</button>
+    </form>
+</div>
+
+{% if all_tags %}
+<div class="tag-filter-section">
+    <div class="tag-filter-header">
+        <span class="tag-filter-title">按标签筛选</span>
+        <button class="clear-filters-btn" id="clear-filters-btn" onclick="clearFilters()" style="display: {% if selected_tags %}inline-block{% else %}none{% endif %};">
+            清空筛选
+        </button>
+    </div>
+    <div class="tag-filters">
+        {% for tag in all_tags %}
+        <button class="tag-filter-btn {% if tag.id in selected_tags %}selected{% endif %}" 
+                onclick="toggleTagFilter({{ tag.id }})"
+                data-tag-id="{{ tag.id }}">
+            <span class="tag-color-dot" style="background-color: {{ tag.color }}"></span>
+            {{ tag.name }}
+        </button>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if habits_data %}
+<div class="habits-container-wrapper">
+    <div class="habits-grid" id="habits-container">
+    {% for item in habits_data %}
+    <div class="habit-card" data-habit-id="{{ item.habit.id }}" data-tags="{{ item.tags | map(attribute='id') | join(',') }}">
+        <div class="habit-header">
+            <div class="habit-name-wrapper">
+                <div class="habit-color" style="background-color: {{ item.habit.color }}"></div>
+                <h3 class="habit-name">{{ item.habit.name }}</h3>
+                {% if item.tags %}
+                <div class="habit-tags">
+                    {% for tag in item.tags %}
+                    <span class="habit-tag" style="background-color: {{ tag.color }}">{{ tag.name }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            <div class="habit-streak">
+                {% if item.stats.current_streak > 0 %}
+                <span class="streak-badge">🔥 {{ item.stats.current_streak }} 天连续</span>
+                {% endif %}
+                {% if item.stats.is_checked_today %}
+                <span style="color: #28a745; font-weight: 600;">✓ 今日已打卡</span>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="habit-body">
+            <div class="calendar-container">
+                <div class="month-header">{{ item.month }}月 · {{ item.year }}年</div>
+                <div class="calendar-wrapper">
+                    <div class="month-labels-vertical">
+                        {% set weekdays = ['一', '三', '五'] %}
+                        {% for day in weekdays %}
+                        <div class="month-label-vertical">{{ day }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="calendar-and-legend">
+                        <div style="--habit-color: {{ item.habit.color }}">
+                            <div class="weekday-labels">
+                                {% for day in ['一', '二', '三', '四', '五', '六', '日'] %}
+                                <div class="weekday-label">{{ day }}</div>
+                                {% endfor %}
+                            </div>
+                            <div class="calendar-grid">
+                                {% for day in item.days %}
+                                <div class="calendar-day 
+                                    {% if day.checked %}checked{% else %}unchecked{% endif %}
+                                    {% if not day.is_current_month %}other-month{% endif %}
+                                    {% if day.is_future %}future{% endif %}"
+                                    onclick="toggleCheckin({{ item.habit.id }}, '{{ day.date_str }}', this)"
+                                    style="--habit-color: {{ item.habit.color }}"
+                                    title="{{ day.date_str }}">
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="legend">
+                            <span>少</span>
+                            <div class="legend-sample unchecked"></div>
+                            <div class="legend-sample checked" style="--habit-color: {{ item.habit.color }}; background-color: {{ item.habit.color }};"></div>
+                            <span>多</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="weekly-progress" style="--habit-color: {{ item.habit.color }}">
+                <div class="progress-header">
+                    <span class="progress-title">本周目标</span>
+                    <span class="progress-text">{{ item.weekly_progress.completed_days }} / {{ item.weekly_progress.weekly_goal }} 天</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" style="width: {{ item.weekly_progress.percentage }}%; background-color: {{ item.habit.color }};"></div>
+                </div>
+            </div>
+            
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-value">{{ item.stats.current_streak }}</div>
+                    <div class="stat-label">当前连续</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">{{ item.stats.longest_streak }}</div>
+                    <div class="stat-label">最长连续</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">{{ item.stats.month_completion }}%</div>
+                    <div class="stat-label">本月完成</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">{{ item.stats.total_checkins }}</div>
+                    <div class="stat-label">总打卡数</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="habit-footer">
+            <a href="{{ url_for('main.habit_detail', habit_id=item.habit.id) }}" class="habit-link">
+                查看年度详情 →
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+    <div class="no-results" id="no-results-container" style="display: none;">
+        <p>没有找到匹配标签筛选条件的习惯。</p>
+        <button class="clear-filters-btn" onclick="clearFilters()" style="font-size: 0.875rem; padding: 0.5rem 1rem;">
+            清空筛选条件
+        </button>
+    </div>
+</div>
+{% else %}
+<div class="no-results">
+    <div class="empty-state">
+        <h3>还没有习惯</h3>
+        <p>在上方添加你的第一个习惯，开始追踪吧！</p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let selectedTags = new Set({{ selected_tags | tojson }});
+    
+    function getHabitCardTags(card) {
+        const tagsAttr = card.dataset.tags;
+        if (!tagsAttr) return [];
+        return tagsAttr.split(',').map(t => parseInt(t.trim())).filter(t => !isNaN(t));
+    }
+    
+    function cardMatchesFilter(card) {
+        if (selectedTags.size === 0) return true;
+        
+        const cardTags = getHabitCardTags(card);
+        for (const tagId of selectedTags) {
+            if (cardTags.includes(tagId)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    
+    function updateFilteredCards() {
+        const container = document.getElementById('habits-container');
+        const noResults = document.getElementById('no-results-container');
+        
+        if (!container) return;
+        
+        const cards = container.querySelectorAll('.habit-card');
+        let visibleCount = 0;
+        
+        cards.forEach(card => {
+            if (cardMatchesFilter(card)) {
+                card.style.display = '';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+        
+        updateClearButtonVisibility();
+        
+        if (noResults) {
+            if (selectedTags.size > 0 && visibleCount === 0) {
+                noResults.style.display = '';
+            } else {
+                noResults.style.display = 'none';
+            }
+        }
+    }
+    
+    function updateClearButtonVisibility() {
+        const clearBtn = document.getElementById('clear-filters-btn');
+        if (clearBtn) {
+            clearBtn.style.display = selectedTags.size > 0 ? '' : 'none';
+        }
+    }
+    
+    function toggleTagFilter(tagId) {
+        if (selectedTags.has(tagId)) {
+            selectedTags.delete(tagId);
+        } else {
+            selectedTags.add(tagId);
+        }
+        
+        updateFilterButtons();
+        updateFilteredCards();
+    }
+    
+    function updateFilterButtons() {
+        document.querySelectorAll('.tag-filter-btn').forEach(btn => {
+            const tagId = parseInt(btn.dataset.tagId);
+            if (selectedTags.has(tagId)) {
+                btn.classList.add('selected');
+            } else {
+                btn.classList.remove('selected');
+            }
+        });
+    }
+    
+    function clearFilters() {
+        selectedTags.clear();
+        updateFilterButtons();
+        updateFilteredCards();
+    }
+    
+    async function toggleCheckin(habitId, dateStr, element) {
+        if (element.classList.contains('future')) {
+            return;
+        }
+        
+        element.classList.add('loading');
+        
+        try {
+            const response = await fetch(`/toggle/${habitId}/${dateStr}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                }
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                if (data.checked) {
+                    element.classList.remove('unchecked');
+                    element.classList.add('checked');
+                    element.style.setProperty('--habit-color', data.color);
+                } else {
+                    element.classList.remove('checked');
+                    element.classList.add('unchecked');
+                    element.style.removeProperty('--habit-color');
+                }
+            }
+        } catch (error) {
+            console.error('Error toggling checkin:', error);
+        } finally {
+            element.classList.remove('loading');
+        }
+    }
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        updateFilteredCards();
+    });
+</script>
+{% endblock %}
